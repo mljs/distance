@@ -12,3 +12,9 @@ test('should return 0 with itself', () => {
 test('should be correct', () => {
   expect(distance.canberra(v1, v2)).toBe(2.4989010989010993);
 });
+
+test('shared zeros contribute nothing and signed entries use their magnitudes', () => {
+  expect(distance.canberra([0, 0], [0, 0])).toBe(0);
+  expect(distance.canberra([-2], [2])).toBe(1);
+  expect(distance.canberra([-1, 0], [-3, 0])).toBe(0.5);
+});
