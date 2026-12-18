@@ -8,7 +8,10 @@ import type { NumberArray } from 'cheminfo-types';
 export function canberra(a: NumberArray, b: NumberArray): number {
   let ans = 0;
   for (let i = 0; i < a.length; i++) {
-    ans += Math.abs(a[i] - b[i]) / (a[i] + b[i]);
+    const denominator = Math.abs(a[i]) + Math.abs(b[i]);
+    if (denominator !== 0) {
+      ans += Math.abs(a[i] - b[i]) / denominator;
+    }
   }
   return ans;
 }
